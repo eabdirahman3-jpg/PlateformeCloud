@@ -1,0 +1,1182 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace PME - PlateformeCloud</title>
+
+<style>
+
+/* =========================================
+   1. VARIABLES ET BASE
+========================================= */
+
+:root {
+    --bg: #070a17;
+    --blue: #168cff;
+    --cyan: #35e5ff;
+    --purple: #9657ff;
+    --pink: #ec5dbb;
+    --white: #ffffff;
+    --muted: #9baac7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--white);
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(22,140,255,.18), transparent 35%),
+        radial-gradient(ellipse at 85% 75%, rgba(150,87,255,.17), transparent 35%),
+        #070a17;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   2. FOND DÉCORATIF
+========================================= */
+
+.background-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    opacity: .17;
+    background-image:
+        linear-gradient(rgba(100,150,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100,150,255,.08) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.orb {
+    position: fixed;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+.orb-one {
+    width: 350px;
+    height: 350px;
+    top: 10%;
+    left: -180px;
+    background: radial-gradient(circle, rgba(0,130,255,.22), transparent 70%);
+    animation: floatOrb 8s ease-in-out infinite;
+}
+
+.orb-two {
+    width: 400px;
+    height: 400px;
+    right: -200px;
+    bottom: 0;
+    background: radial-gradient(circle, rgba(150,70,255,.2), transparent 70%);
+    animation: floatOrb 10s ease-in-out infinite reverse;
+}
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+.auth-header {
+    height: 82px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    background: rgba(7,10,23,.75);
+    backdrop-filter: blur(20px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 23px;
+    font-weight: 850;
+    letter-spacing: -.8px;
+}
+
+.logo-symbol {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 23px;
+    background: linear-gradient(135deg, #168cff, #9254ff, #e45fbd);
+    box-shadow: 0 0 25px rgba(65,130,255,.4);
+}
+
+.back-link {
+    padding: 11px 18px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 30px;
+    color: #c4cee1;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.back-link:hover {
+    color: white;
+    border-color: var(--cyan);
+    background: rgba(53,229,255,.08);
+}
+
+/* =========================================
+   4. STRUCTURE PRINCIPALE
+========================================= */
+
+.auth-page {
+    width: min(1250px, 92%);
+    min-height: calc(100vh - 82px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 65px;
+    padding: 55px 0;
+}
+
+/* =========================================
+   5. PARTIE GAUCHE — PRÉSENTATION
+========================================= */
+
+.presentation {
+    position: relative;
+    padding: 25px 0;
+    animation: enterLeft .9s ease both;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(53,229,255,.22);
+    border-radius: 30px;
+    color: #8feaff;
+    background: rgba(53,229,255,.07);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #36e8bb;
+    box-shadow: 0 0 12px #36e8bb;
+}
+
+.presentation h1 {
+    max-width: 610px;
+    margin-bottom: 22px;
+    font-size: clamp(39px, 5vw, 65px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -2.7px;
+}
+
+.gradient-text {
+    color: transparent;
+    background: linear-gradient(90deg, #36c8ff, #9870ff, #f36dc3);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.presentation-description {
+    max-width: 500px;
+    color: #a3b0c9;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   6. VISUEL CLOUD
+========================================= */
+
+.cloud-visual {
+    position: relative;
+    height: 290px;
+    margin-top: 38px;
+    display: grid;
+    place-items: center;
+}
+
+.cloud-ring {
+    position: absolute;
+    width: 255px;
+    height: 255px;
+    border: 1px solid rgba(50,190,255,.23);
+    border-radius: 50%;
+    box-shadow:
+        0 0 50px rgba(30,140,255,.09),
+        inset 0 0 40px rgba(30,140,255,.06);
+    animation: rotateRing 18s linear infinite;
+}
+
+.cloud-ring::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px dashed rgba(160,100,255,.4);
+    border-radius: 50%;
+}
+
+.cloud-core {
+    position: relative;
+    z-index: 2;
+    width: 155px;
+    height: 155px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 43px;
+    background: linear-gradient(145deg, #137ff0, #7147e8 65%, #a748cb);
+    box-shadow:
+        0 0 45px rgba(40,135,255,.4),
+        0 0 100px rgba(130,70,255,.22),
+        inset 0 2px 2px rgba(255,255,255,.4);
+    transform: rotate(-8deg);
+    animation: floating 4s ease-in-out infinite;
+}
+
+.cloud-core span {
+    color: white;
+    font-size: 70px;
+    transform: rotate(8deg);
+    text-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+
+.orbit-dot {
+    position: absolute;
+    z-index: 3;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 20px var(--cyan);
+}
+
+.dot-one {
+    top: 28px;
+    left: calc(50% + 65px);
+}
+
+.dot-two {
+    bottom: 38px;
+    left: calc(50% - 130px);
+    background: #b36aff;
+    box-shadow: 0 0 20px #b36aff;
+}
+
+.dot-three {
+    top: 90px;
+    right: calc(50% - 155px);
+    background: #ff72c4;
+    box-shadow: 0 0 20px #ff72c4;
+}
+
+/* =========================================
+   7. MINI CARTES FLOTTANTES
+========================================= */
+
+.floating-card {
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 15px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 14px;
+    background: rgba(16,25,49,.85);
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+    backdrop-filter: blur(15px);
+    animation: floating 4s ease-in-out infinite;
+}
+
+.floating-card.card-left {
+    top: 30px;
+    left: 0;
+}
+
+.floating-card.card-right {
+    right: 0;
+    bottom: 25px;
+    animation-delay: 1s;
+}
+
+.floating-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 18px;
+    background: linear-gradient(135deg, #147ce8, #8252ef);
+}
+
+.floating-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: white;
+    font-size: 11px;
+}
+
+.floating-card small {
+    color: #92a2be;
+    font-size: 9px;
+}
+
+/* =========================================
+   8. AVANTAGES
+========================================= */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.feature {
+    padding: 15px 12px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 13px;
+    background: rgba(255,255,255,.035);
+    transition: .3s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    border-color: rgba(53,229,255,.35);
+    background: rgba(53,229,255,.06);
+}
+
+.feature-icon {
+    margin-bottom: 9px;
+    font-size: 19px;
+}
+
+.feature strong {
+    display: block;
+    margin-bottom: 5px;
+    color: white;
+    font-size: 11px;
+}
+
+.feature small {
+    color: #8595b0;
+    font-size: 9px;
+}
+
+/* =========================================
+   9. CARTE AUTHENTIFICATION
+========================================= */
+
+.auth-card {
+    position: relative;
+    width: 100%;
+    padding: 38px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(24,34,62,.94),
+        rgba(11,17,35,.97)
+    );
+    box-shadow:
+        0 30px 90px rgba(0,0,0,.45),
+        0 0 50px rgba(80,100,255,.09);
+    backdrop-filter: blur(25px);
+    animation: enterRight .9s ease both;
+}
+
+.auth-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 7%;
+    width: 86%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #36c8ff,
+        #9657ff,
+        #f36dc3,
+        transparent
+    );
+    box-shadow: 0 0 20px rgba(50,190,255,.6);
+}
+
+.auth-card::after {
+    content: "";
+    position: absolute;
+    top: -150px;
+    right: -120px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(110,80,255,.12);
+    filter: blur(40px);
+    pointer-events: none;
+}
+
+.auth-card h2 {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 10px;
+    color: white;
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: -.6px;
+}
+
+.auth-card > p {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 25px;
+    color: #99a8c2;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   10. ONGLETS
+========================================= */
+
+.auth-tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin-bottom: 23px;
+    padding: 5px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 12px;
+    background: rgba(0,0,0,.22);
+}
+
+.auth-tabs button {
+    min-height: 43px;
+    border: 0;
+    border-radius: 9px;
+    color: #93a1bb;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.auth-tabs button:hover {
+    color: white;
+}
+
+.auth-tabs button.active {
+    color: white;
+    background: linear-gradient(110deg, #147be9, #7650ed);
+    box-shadow: 0 6px 20px rgba(60,100,255,.28);
+}
+
+/* =========================================
+   11. MESSAGES
+========================================= */
+
+.auth-message {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 16px;
+    color: #d5eaff;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.auth-message:empty {
+    display: none;
+}
+
+.auth-message:not(:empty) {
+    padding: 12px;
+    border: 1px solid rgba(53,190,255,.2);
+    border-radius: 10px;
+    background: rgba(53,190,255,.08);
+}
+
+/* =========================================
+   12. FORMULAIRES
+========================================= */
+
+.auth-card form {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 10px;
+}
+
+.auth-card form[hidden] {
+    display: none !important;
+}
+
+.auth-card label {
+    margin-top: 6px;
+    color: #d8e3f5;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.auth-card input {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    outline: none;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    color: white;
+    background: rgba(4,10,25,.7);
+    font-size: 12px;
+    transition: .3s;
+}
+
+.auth-card input::placeholder {
+    color: #667692;
+}
+
+.auth-card input:hover {
+    border-color: rgba(50,170,255,.35);
+}
+
+.auth-card input:focus {
+    border-color: #35baff;
+    box-shadow: 0 0 0 3px rgba(53,186,255,.11);
+    background: rgba(12,24,47,.95);
+}
+
+.auth-card input:-webkit-autofill {
+    -webkit-text-fill-color: white;
+    box-shadow: 0 0 0 1000px #101a32 inset;
+}
+
+/* =========================================
+   13. BOUTON
+========================================= */
+
+.auth-submit {
+    position: relative;
+    width: 100%;
+    min-height: 51px;
+    margin-top: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient(
+        105deg,
+        #0879ed,
+        #5359ee,
+        #9751e8
+    );
+    box-shadow: 0 10px 28px rgba(65,100,255,.27);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.auth-submit:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+    box-shadow: 0 15px 35px rgba(65,100,255,.4);
+}
+
+.auth-submit:active {
+    transform: scale(.99);
+}
+
+.auth-submit:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   14. BAS DE CARTE
+========================================= */
+
+.auth-security {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    color: #8797b1;
+    font-size: 10px;
+}
+
+.auth-security span {
+    color: #44e4ad;
+}
+
+/* =========================================
+   15. FOOTER
+========================================= */
+
+.auth-footer {
+    padding: 0 20px 25px;
+    color: #65738d;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* =========================================
+   16. ANIMATIONS
+========================================= */
+
+@keyframes enterLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes enterRight {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes rotateRing {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes floatOrb {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-25px) scale(1.08);
+    }
+}
+
+/* =========================================
+   17. RESPONSIVE TABLETTE
+========================================= */
+
+@media(max-width: 1000px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+        gap: 30px;
+        padding-top: 45px;
+    }
+
+    .presentation {
+        text-align: center;
+    }
+
+    .presentation h1,
+    .presentation-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .cloud-visual {
+        height: 230px;
+        margin-top: 20px;
+    }
+
+    .cloud-ring {
+        width: 200px;
+        height: 200px;
+    }
+
+    .cloud-core {
+        width: 125px;
+        height: 125px;
+        border-radius: 35px;
+    }
+
+    .cloud-core span {
+        font-size: 55px;
+    }
+
+    .floating-card.card-left {
+        left: 2%;
+    }
+
+    .floating-card.card-right {
+        right: 2%;
+    }
+
+    .auth-card {
+        animation: enterLeft .8s ease both;
+    }
+}
+
+/* =========================================
+   18. RESPONSIVE MOBILE
+========================================= */
+
+@media(max-width: 550px) {
+    .auth-header {
+        height: 68px;
+        padding: 0 16px;
+    }
+
+    .logo {
+        gap: 8px;
+        font-size: 17px;
+    }
+
+    .logo-symbol {
+        width: 35px;
+        height: 35px;
+        font-size: 19px;
+    }
+
+    .back-link {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
+    .auth-page {
+        width: 92%;
+        padding: 35px 0;
+        gap: 20px;
+    }
+
+    .presentation h1 {
+        font-size: 36px;
+        letter-spacing: -1.5px;
+    }
+
+    .presentation-description {
+        font-size: 12px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+    }
+
+    .cloud-visual {
+        height: 190px;
+    }
+
+    .cloud-ring {
+        width: 165px;
+        height: 165px;
+    }
+
+    .cloud-core {
+        width: 105px;
+        height: 105px;
+        border-radius: 30px;
+    }
+
+    .cloud-core span {
+        font-size: 46px;
+    }
+
+    .floating-card {
+        padding: 9px;
+    }
+
+    .floating-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .floating-card strong {
+        font-size: 9px;
+    }
+
+    .floating-card small {
+        font-size: 8px;
+    }
+
+    .features {
+        gap: 7px;
+    }
+
+    .feature {
+        padding: 11px 7px;
+    }
+
+    .feature strong {
+        font-size: 9px;
+    }
+
+    .feature small {
+        font-size: 8px;
+    }
+
+    .auth-card {
+        padding: 27px 20px;
+        border-radius: 19px;
+    }
+
+    .auth-card h2 {
+        font-size: 22px;
+    }
+}
+
+/* =========================================
+   19. ACCESSIBILITÉ
+========================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background-grid"></div>
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+
+<!-- HEADER -->
+
+<header class="auth-header">
+
+    <a href="/" class="logo">
+        <span class="logo-symbol">✦</span>
+        PlateformeCloud
+    </a>
+
+    <a href="/" class="back-link">
+        Retour à l'accueil
+    </a>
+
+</header>
+
+
+<!-- CONTENU PRINCIPAL -->
+
+<main class="auth-page">
+
+    <!-- PARTIE GAUCHE -->
+
+    <section class="presentation">
+
+        <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Votre entreprise, sans limites
+        </div>
+
+        <h1>
+            Le futur de votre entreprise
+            <span class="gradient-text">commence ici.</span>
+        </h1>
+
+        <p class="presentation-description">
+            Découvrez une nouvelle manière de gérer votre activité.
+            Stockage sécurisé, services Cloud et gestion intelligente
+            de vos ressources dans une seule plateforme.
+        </p>
+
+
+        <!-- VISUEL CENTRAL -->
+
+        <div class="cloud-visual">
+
+            <div class="cloud-ring"></div>
+
+            <div class="cloud-core">
+                <span>☁</span>
+            </div>
+
+            <div class="orbit-dot dot-one"></div>
+            <div class="orbit-dot dot-two"></div>
+            <div class="orbit-dot dot-three"></div>
+
+            <div class="floating-card card-left">
+
+                <div class="floating-icon">🔒</div>
+
+                <div>
+                    <strong>Sécurité avancée</strong>
+                    <small>Protection des données</small>
+                </div>
+
+            </div>
+
+            <div class="floating-card card-right">
+
+                <div class="floating-icon">⚡</div>
+
+                <div>
+                    <strong>Cloud intelligent</strong>
+                    <small>Accès permanent</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- AVANTAGES -->
+
+        <div class="features">
+
+            <div class="feature">
+                <div class="feature-icon">🛡️</div>
+                <strong>Sécurisé</strong>
+                <small>Protection renforcée</small>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">☁️</div>
+                <strong>Accessible</strong>
+                <small>Partout et à tout moment</small>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <strong>Intelligent</strong>
+                <small>Gestion simplifiée</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+      <!-- PARTIE DROITE : AUTHENTIFICATION -->
+
+    <section class="auth-card">
+
+        <h2 id="authTitle">Bienvenue sur votre espace PME</h2>
+
+        <p id="authDescription">
+            Connectez-vous ou créez votre compte professionnel.
+        </p>
+
+
+        <!-- ONGLETS -->
+
+        <div class="auth-tabs">
+
+            <button
+                type="button"
+                id="loginTab"
+                class="active"
+            >
+                Connexion
+            </button>
+
+            <button
+                type="button"
+                id="registerTab"
+            >
+                Inscription
+            </button>
+
+        </div>
+
+
+        <!-- MESSAGE -->
+
+        <div
+            id="message"
+            class="auth-message"
+            role="status"
+        ></div>
+
+
+        <!-- FORMULAIRE CONNEXION -->
+
+        <form id="loginForm">
+
+            <label for="loginEmail">
+                Adresse e-mail
+            </label>
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="exemple@entreprise.com"
+                autocomplete="email"
+                required
+            >
+
+
+            <label for="loginPassword">
+                Mot de passe
+            </label>
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Votre mot de passe"
+                autocomplete="current-password"
+                required
+            >
+
+
+            <button type="submit" class="auth-submit">
+                Se connecter →
+            </button>
+
+        </form>
+
+
+        <!-- FORMULAIRE INSCRIPTION -->
+
+        <form id="registerForm" hidden>
+
+            <label for="entreprise">
+                Nom de l'entreprise
+            </label>
+
+            <input
+                type="text"
+                id="entreprise"
+                placeholder="Nom de votre entreprise"
+                autocomplete="organization"
+                required
+            >
+
+
+            <label for="responsable">
+                Nom du responsable
+            </label>
+
+            <input
+                type="text"
+                id="responsable"
+                placeholder="Votre nom complet"
+                autocomplete="name"
+                required
+            >
+
+
+            <label for="registerEmail">
+                Adresse e-mail
+            </label>
+
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="exemple@entreprise.com"
+                autocomplete="email"
+                required
+            >
+
+
+            <label for="registerPassword">
+                Mot de passe
+            </label>
+
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="8 caractères minimum"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+
+            <button type="submit" class="auth-submit">
+                Créer mon compte →
+            </button>
+
+        </form>
+
+
+        <div class="auth-security">
+            <span>●</span>
+            Votre espace professionnel est protégé
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="auth-footer">
+    © 2026 PlateformeCloud — Tous droits réservés.
+</footer>
+
+
+<!-- TON JAVASCRIPT EXISTANT -->
+
+<script src="/connexion.js"></script>
+
+</body>
+</html>

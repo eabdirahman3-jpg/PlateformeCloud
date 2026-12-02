@@ -1,0 +1,49 @@
+{
+  "utilisateur_id": 9,
+  "date_sauvegarde": "2026-11-30T13:28:22.718Z",
+  "nombre_fichiers": 7,
+  "fichiers": [
+    {
+      "id": 17,
+      "nom_fichier": "Projet19_Cloud_PME_styles-1.pdf",
+      "nom_stockage": "ca9f1ad0-f6f7-4fe0-892f-5f98aa8553ae.pdf",
+      "taille": 33698
+    },
+    {
+      "id": 18,
+      "nom_fichier": "Projet_19_Plateforme_Cloud_PME_Complet_1_a_30_Fil_directeur_Cout_Complet.docx",
+      "nom_stockage": "7c09ff8c-9d1f-42df-8345-17d03d935c16.docx",
+      "taille": 164892
+    },
+    {
+      "id": 19,
+      "nom_fichier": "Projet19_Cloud_PME_app.pdf",
+      "nom_stockage": "2a06532f-093c-431c-91a1-42a65f4eeebb.pdf",
+      "taille": 32277
+    },
+    {
+      "id": 20,
+      "nom_fichier": "TD 2 â Chapitre 2 - Cycle de vie, organisation et gouvernance.pdf",
+      "nom_stockage": "5062b87e-9eb3-4708-840e-f9b785854c60.pdf",
+      "taille": 65
+    },
+    {
+      "id": 21,
+      "nom_fichier": "Projet_19_Plateforme_Cloud_PME_Complet_1_a_30_Fil_directeur-1.docx",
+      "nom_stockage": "75e2450e-4aef-49a3-811d-73599311ae91.docx",
+      "taille": 152988
+    },
+    {
+      "id": 24,
+      "nom_fichier": "Demande_financement_DJIB_DIGITAL_Abokor_Omar_Elmi.docx",
+      "nom_stockage": "9b083358-3a3e-41b7-bf7c-636152fa4fcb.docx",
+      "taille": 27919
+    },
+    {
+      "id": 25,
+      "nom_fichier": "ABOUBAKER.docx",
+      "nom_stockage": "33b4603e-c2a7-4bbf-a4bc-4e485c5d2ed5.docx",
+      "taille": 17075
+    }
+  ]
+}

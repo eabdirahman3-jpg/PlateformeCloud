@@ -1,0 +1,3062 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau de bord - PlateformeCloud</title>
+<style>
+    
+/* ==========================================================
+   PLATEFORMECLOUD — AURORA PREMIUM DASHBOARD
+   Design multicolore, lumineux, responsive et professionnel
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080b18;
+    --bg-soft: #10162a;
+    --surface: rgba(21, 29, 51, .78);
+    --surface-strong: #18223b;
+    --text: #f4f6ff;
+    --muted: #9ba8c6;
+    --line: rgba(180, 199, 255, .12);
+
+    --cyan: #43e7ed;
+    --blue: #638cff;
+    --purple: #a982ff;
+    --pink: #ff6eb5;
+    --gold: #ffc66e;
+    --green: #5ce6a8;
+    --red: #ff7189;
+
+    --radius: 22px;
+    --shadow: 0 20px 55px rgba(0, 0, 0, .25);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 105px;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 15% 5%, rgba(92, 82, 210, .18), transparent 34%),
+        radial-gradient(ellipse at 85% 15%, rgba(34, 192, 204, .12), transparent 32%),
+        radial-gradient(ellipse at 70% 90%, rgba(214, 78, 167, .10), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.55;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .18;
+    background-image: radial-gradient(rgba(158, 180, 255, .45) .7px, transparent .7px);
+    background-size: 28px 28px;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    color: #07111d;
+    background: var(--cyan);
+}
+
+/* ==========================================================
+   SIDEBAR
+   ========================================================== */
+
+.sidebar {
+    width: 265px;
+    min-width: 265px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 27px 18px 20px;
+    overflow-y: auto;
+    background:
+        radial-gradient(circle at 10% 0%, rgba(129, 91, 255, .20), transparent 35%),
+        linear-gradient(180deg, #151a30 0%, #101629 55%, #111326 100%);
+    border-right: 1px solid var(--line);
+    z-index: 20;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 3px 4px 42px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.6px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    color: #071525;
+    font-size: 25px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--cyan), #7c93ff 55%, var(--purple));
+    box-shadow: 0 8px 25px rgba(75, 203, 255, .25);
+}
+
+.nav-title {
+    margin: 0 12px 13px;
+    color: #7e8ba9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar nav a {
+    min-height: 47px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 10px 13px;
+    position: relative;
+    color: #aab5d0;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    transition: .25s ease;
+}
+
+.sidebar nav a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .055);
+    transform: translateX(3px);
+}
+
+.sidebar nav a.active {
+    color: white;
+    background: linear-gradient(100deg, rgba(90, 123, 255, .24), rgba(161, 105, 255, .13));
+    border-color: rgba(139, 154, 255, .23);
+    box-shadow: inset 3px 0 0 var(--cyan), 0 8px 25px rgba(53, 67, 151, .12);
+}
+
+.nav-icon {
+    width: 25px;
+    display: inline-grid;
+    place-items: center;
+    font-size: 17px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 17px 13px;
+    border: 1px solid rgba(173, 184, 255, .12);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, .035);
+}
+
+.sidebar-footer p:first-child {
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.sidebar-footer p:nth-child(2) {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.sidebar-footer p:last-child {
+    display: inline-block;
+    margin-top: 11px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    color: var(--cyan);
+    background: rgba(67, 231, 237, .08);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ==========================================================
+   CONTENU PRINCIPAL ET EN-TÊTE
+   ========================================================== */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 0 35px 30px;
+}
+
+.topbar {
+    min-height: 93px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    margin: 0 -35px 28px;
+    padding: 16px 35px;
+    background: rgba(8, 11, 24, .79);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(22px);
+}
+
+.topbar-left p {
+    color: #8996b3;
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+.topbar-left h1 {
+    margin-top: 3px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.account-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    color: #c4d3e8;
+    border: 1px solid rgba(92, 230, 168, .19);
+    border-radius: 30px;
+    background: rgba(92, 230, 168, .07);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.account-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+    animation: pulse 1.8s infinite;
+}
+
+.logout {
+    padding: 10px 16px;
+    color: #ff9eac;
+    background: rgba(255, 113, 137, .08);
+    border: 1px solid rgba(255, 113, 137, .23);
+    border-radius: 11px;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .25s;
+}
+
+.logout:hover {
+    color: white;
+    background: #d94a69;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================
+   NOTIFICATIONS
+   ========================================================== */
+
+.notification-container {
+    position: relative;
+}
+
+.notification-btn {
+    width: 42px;
+    height: 42px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .06);
+    font-size: 18px;
+    transition: .25s;
+}
+
+.notification-btn:hover {
+    background: rgba(167, 130, 255, .18);
+    border-color: var(--purple);
+}
+
+#notificationBadge {
+    min-width: 18px;
+    height: 18px;
+    position: absolute;
+    top: -6px;
+    right: -5px;
+    display: grid;
+    place-items: center;
+    padding: 0 4px;
+    color: white;
+    border: 2px solid var(--bg);
+    border-radius: 20px;
+    background: var(--pink);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.notification-panel {
+    width: min(340px, calc(100vw - 35px));
+    max-height: 410px;
+    position: absolute;
+    top: 54px;
+    right: 0;
+    display: none;
+    overflow-y: auto;
+    padding: 18px;
+    border: 1px solid rgba(160, 174, 255, .20);
+    border-radius: 18px;
+    background: #151c32;
+    box-shadow: var(--shadow);
+    z-index: 40;
+}
+
+.notification-panel.active {
+    display: block;
+    animation: fadeUp .25s ease;
+}
+
+.notification-panel h3 {
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.notification-item {
+    margin-top: 9px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .035);
+}
+
+.notification-item.non-lue {
+    border-left: 3px solid var(--pink);
+    background: rgba(255, 110, 181, .07);
+}
+
+.notification-item strong {
+    font-size: 12px;
+}
+
+.notification-item p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 5px 0;
+}
+
+.notification-item small {
+    color: #7887a8;
+    font-size: 10px;
+}
+
+.notification-item button {
+    display: block;
+    margin-top: 9px;
+    padding: 6px 9px;
+    color: var(--cyan);
+    border: 1px solid rgba(67, 231, 237, .2);
+    border-radius: 8px;
+    background: rgba(67, 231, 237, .07);
+    font-size: 10px;
+}
+
+/* ==========================================================
+   BLOC DE BIENVENUE
+   ========================================================== */
+
+.welcome {
+    min-height: 245px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 37px 40px;
+    margin-bottom: 26px;
+    border: 1px solid rgba(188, 195, 255, .20);
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(66, 231, 237, .33), transparent 25%),
+        radial-gradient(circle at 65% 100%, rgba(255, 110, 181, .24), transparent 35%),
+        linear-gradient(110deg, #293b85, #4c3b9a 48%, #263d75);
+    box-shadow: 0 20px 65px rgba(44, 65, 155, .24);
+}
+
+.welcome::before {
+    content: "";
+    width: 270px;
+    height: 270px;
+    position: absolute;
+    z-index: -1;
+    top: -105px;
+    right: 8%;
+    border: 1px solid rgba(255, 255, 255, .19);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 28px rgba(255, 255, 255, .035),
+        0 0 0 58px rgba(255, 255, 255, .025);
+}
+
+.welcome::after {
+    content: "✧";
+    position: absolute;
+    top: 28px;
+    right: 13%;
+    color: rgba(255, 255, 255, .65);
+    font-size: 42px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.welcome-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-label {
+    margin-bottom: 9px;
+    color: #bdeff5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.welcome h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(25px, 3vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1.3px;
+}
+
+.welcome h2 span {
+    color: #a4fff4;
+    text-shadow: 0 0 25px rgba(67, 231, 237, .35);
+}
+
+.welcome-content > p:not(.welcome-label) {
+    max-width: 540px;
+    margin-top: 10px;
+    color: #e1e4ff;
+    font-size: 13px;
+}
+
+.welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 21px;
+    padding: 7px 13px;
+    color: #d5fff2;
+    border: 1px solid rgba(153, 255, 218, .3);
+    border-radius: 25px;
+    background: rgba(70, 221, 169, .13);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* ==========================================================
+   CARTES RÉCAPITULATIVES
+   ========================================================== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.card {
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    background: linear-gradient(145deg, rgba(28, 38, 67, .94), rgba(17, 24, 44, .88));
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .13);
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+
+.card::after {
+    content: "";
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    top: -49px;
+    right: -39px;
+    border-radius: 50%;
+    background: var(--card-glow, rgba(99, 140, 255, .2));
+    filter: blur(3px);
+}
+
+.card:nth-child(1) { --card-glow: rgba(67, 231, 237, .22); }
+.card:nth-child(2) { --card-glow: rgba(169, 130, 255, .25); }
+.card:nth-child(3) { --card-glow: rgba(92, 230, 168, .22); }
+.card:nth-child(4) { --card-glow: rgba(255, 110, 181, .22); }
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(143, 167, 255, .35);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .23);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+
+.card-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .11);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .075);
+    font-size: 20px;
+}
+
+.card h3 {
+    color: #aab7d2;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.card > p {
+    margin-top: 5px;
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.card > p.card-status {
+    color: var(--green);
+}
+
+/* ==========================================================
+   SECTIONS
+   ========================================================== */
+
+.section {
+    min-width: 0;
+    margin-top: 28px;
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, rgba(21, 29, 51, .83), rgba(13, 19, 36, .80));
+    box-shadow: 0 16px 45px rgba(0, 0, 0, .12);
+    scroll-margin-top: 110px;
+}
+
+.section > h2,
+.section-heading h2 {
+    color: #f6f7ff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.section-subtitle {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 16px;
+}
+
+/* ==========================================================
+   GRAPHIQUES — CENTRE D'ANALYSE
+   ========================================================== */
+
+.analytics-section {
+    padding: 28px;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(116, 95, 255, .11), transparent 35%),
+        linear-gradient(145deg, rgba(22, 30, 54, .96), rgba(12, 19, 37, .94));
+}
+
+.analytics-heading {
+    margin-bottom: 24px;
+}
+
+.analytics-eyebrow {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.analytics-heading h2 {
+    font-size: 24px;
+}
+
+.live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    padding: 8px 12px;
+    color: #b8fce0;
+    border: 1px solid rgba(92, 230, 168, .2);
+    border-radius: 25px;
+    background: rgba(92, 230, 168, .07);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.live-indicator span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.chart-card {
+    min-width: 0;
+    overflow: hidden;
+    padding: 21px;
+    border: 1px solid rgba(178, 194, 255, .13);
+    border-radius: 19px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(107, 120, 255, .09), transparent 33%),
+        rgba(9, 15, 31, .60);
+    transition: .3s ease;
+}
+
+.chart-card:hover {
+    border-color: rgba(145, 159, 255, .32);
+    transform: translateY(-3px);
+    box-shadow: 0 17px 42px rgba(0, 0, 0, .20);
+}
+
+.chart-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.chart-overline {
+    color: #8d9bbd;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.chart-card h3 {
+    margin-top: 4px;
+    color: #f3f5ff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.chart-card-header p {
+    margin-top: 3px;
+    color: #8e9ab7;
+    font-size: 10px;
+}
+
+.chart-symbol {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.symbol-cyan {
+    color: var(--cyan);
+    background: rgba(67, 231, 237, .11);
+}
+
+.symbol-purple {
+    color: var(--purple);
+    background: rgba(169, 130, 255, .12);
+}
+
+.symbol-pink {
+    color: var(--pink);
+    background: rgba(255, 110, 181, .11);
+}
+
+.symbol-gold {
+    color: var(--gold);
+    background: rgba(255, 198, 110, .11);
+}
+
+.chart-area {
+    width: 100%;
+    height: 245px;
+    position: relative;
+}
+
+.chart-area-wide {
+    height: 270px;
+}
+
+.chart-footnote {
+    min-height: 20px;
+    margin-top: 10px;
+    padding-top: 10px;
+    color: #91a0be;
+    border-top: 1px solid rgba(180, 199, 255, .09);
+    font-size: 10px;
+}
+
+/* ==========================================================
+   SERVICES CLOUD
+   ========================================================== */
+
+.services-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 17px 0;
+    padding: 14px 17px;
+    border: 1px solid rgba(67, 231, 237, .15);
+    border-radius: 13px;
+    background: rgba(67, 231, 237, .055);
+    color: #bbc9e2;
+    font-size: 11px;
+}
+
+.services-summary strong {
+    color: var(--cyan);
+    font-size: 12px;
+}
+
+.services-message,
+.storage-message,
+.file-message,
+.backup-message,
+.activity-message {
+    margin: 13px 0;
+    color: #aab7d2;
+    font-size: 11px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 16px;
+    margin-top: 15px;
+}
+
+.service-card {
+    position: relative;
+    overflow: hidden;
+    padding: 19px;
+    border: 1px solid rgba(168, 185, 255, .13);
+    border-radius: 17px;
+    background: linear-gradient(145deg, rgba(31, 42, 73, .8), rgba(17, 24, 45, .85));
+    transition: .25s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(169, 130, 255, .4);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .2);
+}
+
+.service-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 13px;
+    border-radius: 15px;
+    color: var(--cyan);
+    background: linear-gradient(135deg, rgba(67, 231, 237, .16), rgba(169, 130, 255, .14));
+    font-size: 23px;
+}
+
+.service-card h3 {
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.service-card p {
+    min-height: 44px;
+    margin: 7px 0 13px;
+    color: #9eabc7;
+    font-size: 11px;
+}
+
+.service-status {
+    display: inline-block;
+    margin-bottom: 13px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.status-active {
+    color: var(--green);
+    background: rgba(92, 230, 168, .10);
+}
+
+.status-inactive {
+    color: var(--gold);
+    background: rgba(255, 198, 110, .10);
+}
+
+.service-btn,
+.upload-btn,
+.backup-btn,
+.refresh-btn,
+.download-btn,
+.delete-btn {
+    padding: 9px 13px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    transition: .25s ease;
+}
+
+.service-btn {
+    display: block;
+    width: 100%;
+    color: #071525;
+    background: linear-gradient(100deg, var(--cyan), #83caff);
+}
+
+.service-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(67, 231, 237, .19);
+}
+
+.service-btn.desactiver {
+    color: #ffafbc;
+    border-color: rgba(255, 113, 137, .2);
+    background: rgba(255, 113, 137, .09);
+}
+
+/* ==========================================================
+   STOCKAGE
+   ========================================================== */
+
+.storage-card {
+    margin-top: 18px;
+    padding: 23px;
+    border: 1px solid rgba(88, 207, 236, .16);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(67, 231, 237, .10), transparent 35%),
+        rgba(10, 20, 37, .65);
+}
+
+.storage-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.storage-heading h3 {
+    font-size: 14px;
+}
+
+.storage-percent {
+    color: var(--cyan);
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.storage-track {
+    height: 13px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 20px;
+    background: #252e49;
+}
+
+.storage-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #36d9df, #638cff, #a982ff);
+    box-shadow: 0 0 17px rgba(67, 231, 237, .32);
+    transition: width .8s ease;
+}
+
+.storage-fill.warning {
+    background: linear-gradient(90deg, #ffc66e, #ff944e);
+}
+
+.storage-fill.danger {
+    background: linear-gradient(90deg, #ff7189, #ff3f79);
+}
+
+.storage-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.storage-item {
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .035);
+}
+
+.storage-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.storage-item strong {
+    display: block;
+    margin-top: 6px;
+    color: white;
+    font-size: 14px;
+}
+
+.storage-note {
+    margin-top: 14px;
+    color: #7f8eac;
+    font-size: 10px;
+}
+
+/* ==========================================================
+   FICHIERS ET IMPORTATION
+   ========================================================== */
+
+.file-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.upload-btn {
+    flex-shrink: 0;
+    color: #071525;
+    background: linear-gradient(100deg, var(--cyan), #8cbbff);
+}
+
+.upload-btn:hover,
+.backup-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 231, 237, .18);
+}
+
+.drop-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 19px;
+    padding: 30px 18px;
+    border: 1px dashed rgba(117, 177, 255, .43);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(67, 231, 237, .09), transparent 65%),
+        rgba(46, 67, 115, .10);
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+    border-color: var(--cyan);
+    background: rgba(67, 231, 237, .09);
+    box-shadow: inset 0 0 35px rgba(67, 231, 237, .045);
+}
+
+.drop-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 12px;
+    border: 1px solid rgba(67, 231, 237, .2);
+    border-radius: 19px;
+    background: rgba(67, 231, 237, .10);
+    font-size: 26px;
+}
+
+.drop-zone h3 {
+    color: #e9f7ff;
+    font-size: 15px;
+}
+
+.drop-zone p {
+    margin-top: 6px;
+    color: #94a4c2;
+    font-size: 10px;
+}
+
+.file-input {
+    display: none;
+}
+
+.files-title {
+    margin: 22px 0 12px;
+    color: #dce6ff;
+    font-size: 13px;
+}
+
+/* ==========================================================
+   TABLEAUX
+   ========================================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(9, 15, 30, .46);
+}
+
+.file-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.file-table thead {
+    background: linear-gradient(90deg, rgba(83, 105, 206, .20), rgba(156, 103, 220, .12));
+}
+
+.file-table th {
+    padding: 14px 15px;
+    color: #bbc9e5;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.file-table td {
+    padding: 13px 15px;
+    color: #c1cce2;
+    border-top: 1px solid rgba(180, 199, 255, .075);
+    font-size: 11px;
+}
+
+.file-table tbody tr {
+    transition: background .2s;
+}
+
+.file-table tbody tr:hover {
+    background: rgba(129, 146, 255, .055);
+}
+
+.file-table .file-name {
+    color: #f0f3ff;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.file-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.download-btn {
+    color: var(--cyan);
+    border-color: rgba(67, 231, 237, .17);
+    background: rgba(67, 231, 237, .08);
+}
+
+.delete-btn {
+    color: #ff9aac;
+    border-color: rgba(255, 113, 137, .17);
+    background: rgba(255, 113, 137, .08);
+}
+
+.download-btn:hover,
+.delete-btn:hover {
+    filter: brightness(1.25);
+}
+
+.empty-message {
+    padding: 24px !important;
+    color: #8290ae !important;
+    text-align: center;
+}
+
+/* ==========================================================
+   SAUVEGARDES
+   ========================================================== */
+
+.backup-panel {
+    margin-top: 17px;
+    padding: 20px;
+    border: 1px solid rgba(169, 130, 255, .18);
+    border-radius: 17px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(169, 130, 255, .12), transparent 42%),
+        rgba(27, 26, 55, .34);
+}
+
+.backup-intro > p {
+    max-width: 800px;
+    color: #aebbd4;
+    font-size: 11px;
+}
+
+.backup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.backup-btn {
+    color: #151027;
+    background: linear-gradient(100deg, #b495ff, #e38bff);
+}
+
+.refresh-btn {
+    color: #b9caff;
+    border-color: rgba(138, 163, 255, .2);
+    background: rgba(119, 145, 255, .09);
+}
+
+.refresh-btn:hover {
+    color: white;
+    background: rgba(119, 145, 255, .2);
+}
+
+.backup-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.status-success {
+    color: var(--green);
+    background: rgba(92, 230, 168, .10);
+}
+
+.status-failed {
+    color: #ff9aaa;
+    background: rgba(255, 113, 137, .10);
+}
+
+.status-pending {
+    color: var(--gold);
+    background: rgba(255, 198, 110, .10);
+}
+
+/* ==========================================================
+   JOURNAL D'ACTIVITÉS
+   ========================================================== */
+
+.activity-message {
+    padding: 11px 13px;
+    border-left: 3px solid var(--purple);
+    border-radius: 0 9px 9px 0;
+    background: rgba(169, 130, 255, .07);
+}
+
+/* ==========================================================
+   COMPTE ET PIED DE PAGE
+   ========================================================== */
+
+.account-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 17px;
+    padding: 19px;
+    border: 1px solid rgba(169, 130, 255, .15);
+    border-radius: 16px;
+    background: rgba(169, 130, 255, .055);
+}
+
+.account-avatar {
+    width: 53px;
+    height: 53px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #777aff, #c879e9);
+    font-size: 24px;
+}
+
+.account-info strong {
+    color: white;
+    font-size: 13px;
+}
+
+.account-info p {
+    margin-top: 4px;
+    color: #a6b4cf;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    padding: 25px 10px 10px;
+    color: #74819e;
+    text-align: center;
+    font-size: 10px;
+}
+
+/* ==========================================================
+   ANIMATIONS
+   ========================================================== */
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 5px var(--green); }
+    50% { box-shadow: 0 0 14px var(--green); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(12deg); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================
+   RESPONSIVE — TABLETTES
+   ========================================================== */
+
+@media (max-width: 1150px) {
+    .sidebar {
+        width: 225px;
+        min-width: 225px;
+    }
+
+    .main {
+        padding-right: 23px;
+        padding-left: 23px;
+    }
+
+    .topbar {
+        margin-right: -23px;
+        margin-left: -23px;
+        padding-right: 23px;
+        padding-left: 23px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* ==========================================================
+   RESPONSIVE — MOBILES
+   ========================================================== */
+
+@media (max-width: 800px) {
+    body {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        position: relative;
+        padding: 15px 14px 12px;
+        overflow: visible;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+        margin: 0 3px 15px;
+    }
+
+    .nav-title,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .sidebar nav a {
+        min-width: max-content;
+        min-height: 40px;
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .sidebar nav a:hover {
+        transform: none;
+    }
+
+    .main {
+        padding: 0 15px 25px;
+    }
+
+    .topbar {
+        min-height: 75px;
+        position: relative;
+        margin: 0 -15px 17px;
+        padding: 13px 15px;
+        flex-wrap: wrap;
+    }
+
+    .topbar-left h1 {
+        font-size: 19px;
+    }
+
+    .topbar-actions {
+        gap: 7px;
+    }
+
+    .account-indicator {
+        padding: 7px 9px;
+        font-size: 9px;
+    }
+
+    .logout {
+        padding: 8px 10px;
+        font-size: 9px;
+    }
+
+    .welcome {
+        min-height: 220px;
+        padding: 26px 23px;
+    }
+
+    .welcome::before {
+        right: -100px;
+    }
+
+    .welcome::after {
+        right: 9%;
+    }
+
+    .section {
+        padding: 19px;
+    }
+
+    .analytics-section {
+        padding: 19px;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-area {
+        height: 250px;
+    }
+}
+
+@media (max-width: 520px) {
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .welcome h2 {
+        font-size: 25px;
+    }
+
+    .cards {
+        gap: 10px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .card > p {
+        font-size: 14px;
+    }
+
+    .card-icon {
+        width: 37px;
+        height: 37px;
+    }
+
+    .section-heading,
+    .analytics-heading,
+    .file-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .live-indicator {
+        white-space: normal;
+    }
+
+    .storage-details {
+        grid-template-columns: 1fr;
+    }
+
+    .storage-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .storage-item strong {
+        margin-top: 0;
+    }
+
+    .drop-zone {
+        padding: 24px 12px;
+    }
+
+    .notification-panel {
+        right: -50px;
+    }
+
+    .charts-grid {
+        gap: 13px;
+    }
+
+    .chart-card {
+        padding: 15px;
+    }
+}
+
+/* Respecter les préférences de mouvement de l'utilisateur */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* GESTION DES EMPLOYÉS */
+
+.employees-panel {
+    padding: 25px;
+    margin-top: 25px;
+    color: #fff;
+}
+
+.employees-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.employees-header h2 {
+    margin: 0 0 8px;
+}
+
+.employees-header p {
+    color: #aab3c8;
+}
+
+.employees-badge {
+    padding: 9px 15px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #7c3aed, #06b6d4);
+}
+
+.employees-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.employee-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.employee-form-grid label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.employee-form-grid input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #46516c;
+    background: #17213a;
+    color: white;
+    box-sizing: border-box;
+}
+
+.employee-submit {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(120deg, #7c3aed, #06b6d4);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.employees-table-wrapper {
+    overflow-x: auto;
+}
+
+.employees-card table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.employees-card th,
+.employees-card td {
+    padding: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-align: left;
+}
+
+.employees-card th {
+    color: #67e8f9;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">
+        <div class="logo-icon">☁</div>
+        <span>PlateformeCloud</span>
+    </div>
+
+    <p class="nav-title">Menu principal</p>
+
+    <nav>
+        <a href="#accueil" class="active">
+            <span class="nav-icon">▦</span>Tableau de bord
+        </a>
+
+        <a href="#services">
+            <span class="nav-icon">☁</span>Services Cloud
+        </a>
+
+        <a href="#stockage">
+            <span class="nav-icon">▤</span>Stockage
+        </a>
+
+        <a href="#fichiers">
+            <span class="nav-icon">📁</span>Fichiers
+        </a>
+
+        <a href="#sauvegardes">
+            <span class="nav-icon">💾</span>Sauvegardes
+        </a>
+
+        <a href="#journal">
+            <span class="nav-icon">📋</span>Journal
+        </a>
+
+        <a href="#employes">
+            <span class="nav-icon">👥</span>Gestion des employés
+        </a>
+
+        <a href="#compte">
+            <span class="nav-icon">👤</span>Compte
+        </a>
+
+        <a href="#analytique">
+            <span class="nav-icon">📊</span>Analyses & graphiques
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <p>PlateformeCloud</p>
+        <p>Solution Cloud pour PME</p>
+        <p>Version démonstration</p>
+    </div>
+</aside>
+
+
+<main class="main" id="accueil">
+    <header class="topbar">
+        
+        <div class="topbar-left"><p>Espace professionnel / Accueil</p><h1>Tableau de bord</h1></div>
+        <div class="topbar-actions">
+
+                <div class="notification-container">
+    <button id="btnNotifications" class="notification-btn">
+        🔔
+        <span id="notificationBadge">0</span>
+    </button>
+
+    <div id="notificationPanel" class="notification-panel">
+        <h3>Notifications</h3>
+        <div id="listeNotifications">
+            Chargement...
+        </div>
+    </div>
+</div>
+
+            <div class="account-indicator"><span class="account-dot"></span>Session connectée</div>
+            <button class="logout" id="logoutBtn" type="button">Déconnexion</button>
+        </div>
+
+    </header>
+      <section class="welcome">
+        <div class="welcome-content">
+            <p class="welcome-label">Votre espace professionnel</p>
+            <h2>Bienvenue, <span id="entreprise">Chargement...</span> !</h2>
+            <p>Gérez vos services informatiques et vos fichiers depuis votre espace PlateformeCloud.</p>
+            <span class="welcome-badge">✓ Espace entreprise</span>
+        </div>
+    </section>
+
+    <section class="cards">
+        <div class="card"><div class="card-top"><div class="card-icon">🏢</div></div><h3>Entreprise</h3><p id="entrepriseCard">...</p></div>
+        <div class="card"><div class="card-top"><div class="card-icon">👤</div></div><h3>Responsable</h3><p id="responsable">...</p></div>
+        <div class="card"><div class="card-top"><div class="card-icon">✓</div></div><h3>Statut du compte</h3><p class="card-status">Actif</p></div>
+        <div class="card"><div class="card-top"><div class="card-icon">📁</div></div><h3>Nombre de fichiers</h3><p id="nombreFichiers">0</p></div>
+    </section>
+
+    <!-- SERVICES CLOUD -->
+    <section class="section" id="services">
+        <div class="section-heading"><h2>☁ Services Cloud</h2></div>
+        <p class="section-subtitle">Découvrez les services informatiques proposés par PlateformeCloud. Activez les services dont votre entreprise a besoin.</p>
+        <div class="services-summary"><span>Services activés par mon entreprise</span><strong id="nombreServicesActifs">0 service(s)</strong></div>
+        <div id="servicesMessage" class="services-message">Chargement des services Cloud...</div>
+        <div class="services-grid" id="servicesList"></div>
+    </section>
+
+    <!-- ANALYSES ET GRAPHIQUES -->
+<section class="section analytics-section" id="analytique">
+
+    <div class="section-heading analytics-heading">
+        <div>
+            <span class="analytics-eyebrow">CENTRE D'ANALYSE</span>
+            <h2>Analyses & statistiques</h2>
+            <p class="section-subtitle">
+                Visualisez l'activité et les ressources de votre entreprise.
+            </p>
+        </div>
+        <span class="live-indicator">
+            <span></span> Données du tableau de bord
+        </span>
+    </div>
+
+    <div class="charts-grid">
+
+        <article class="chart-card">
+            <div class="chart-card-header">
+                <div>
+                    <span class="chart-overline">ESPACE CLOUD</span>
+                    <h3>Utilisation du stockage</h3>
+                    <p>Répartition de votre capacité</p>
+                </div>
+                <span class="chart-symbol symbol-cyan">◉</span>
+            </div>
+            <div class="chart-area">
+                <canvas id="chartStockage"></canvas>
+            </div>
+            <p class="chart-footnote" id="chartStockageNote">
+                Chargement du stockage...
+            </p>
+        </article>
+
+        <article class="chart-card">
+            <div class="chart-card-header">
+                <div>
+                    <span class="chart-overline">SERVICES</span>
+                    <h3>État des services Cloud</h3>
+                    <p>Services actifs et non activés</p>
+                </div>
+                <span class="chart-symbol symbol-purple">✧</span>
+            </div>
+            <div class="chart-area">
+                <canvas id="chartServices"></canvas>
+            </div>
+            <p class="chart-footnote" id="chartServicesNote">
+                Chargement des services...
+            </p>
+        </article>
+
+        <article class="chart-card">
+            <div class="chart-card-header">
+                <div>
+                    <span class="chart-overline">DOCUMENTS</span>
+                    <h3>Répartition des fichiers</h3>
+                    <p>Nombre de fichiers par format</p>
+                </div>
+                <span class="chart-symbol symbol-pink">▤</span>
+            </div>
+            <div class="chart-area chart-area-wide">
+                <canvas id="chartFichiers"></canvas>
+            </div>
+            <p class="chart-footnote" id="chartFichiersNote">
+                Chargement des fichiers...
+            </p>
+        </article>
+
+        <article class="chart-card">
+            <div class="chart-card-header">
+                <div>
+                    <span class="chart-overline">ACTIVITÉ</span>
+                    <h3>Activité récente</h3>
+                    <p>Opérations enregistrées sur 7 jours</p>
+                </div>
+                <span class="chart-symbol symbol-gold">⌁</span>
+            </div>
+            <div class="chart-area chart-area-wide">
+                <canvas id="chartActivites"></canvas>
+            </div>
+            <p class="chart-footnote" id="chartActivitesNote">
+                Chargement des activités...
+            </p>
+        </article>
+
+    </div>
+</section>
+
+    <!-- STOCKAGE CLOUD -->
+    <section class="section" id="stockage">
+        <h2>▤ Stockage Cloud</h2>
+        <p class="section-subtitle">Suivez l'utilisation de votre espace de stockage professionnel.</p>
+        <div class="storage-card">
+            <div class="storage-heading"><h3>Utilisation de mon espace</h3><span class="storage-percent" id="storagePercent">0 %</span></div>
+            <div class="storage-track" role="progressbar" aria-label="Utilisation du stockage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="storageProgress"><div class="storage-fill" id="storageBar"></div></div>
+            <div class="storage-details">
+                <div class="storage-item"><span>Espace utilisé</span><strong id="storageUsed">Chargement...</strong></div>
+                <div class="storage-item"><span>Espace restant</span><strong id="storageRemaining">Chargement...</strong></div>
+                <div class="storage-item"><span>Capacité totale</span><strong id="storageTotal">1 To</strong></div>
+            </div>
+            <p class="storage-note">Chaque entreprise dispose d'une capacité maximale de 1 To.</p>
+            <p class="storage-message" id="storageMessage">Chargement des informations de stockage...</p>
+        </div>
+    </section>
+
+    <!-- GESTION DES FICHIERS -->
+    <section class="section" id="fichiers">
+        <div class="file-header">
+            <div><h2>📁 Espace de fichiers</h2><p class="section-subtitle">Gérez et protégez les fichiers de votre entreprise.</p></div>
+            <button class="upload-btn" id="selectFileBtn" type="button">+ Importer un fichier</button>
+        </div>
+        <div class="drop-zone" id="dropZone">
+            <div class="drop-icon">☁️</div><h3>Déposez vos fichiers ici</h3>
+            <p>Ou cliquez ici pour sélectionner un fichier.</p>
+            <p>Formats acceptés : PDF, images, Word, Excel, PowerPoint, TXT, CSV et ZIP.</p>
+            <p>Maximum : 10 Mo par fichier.</p>
+            <input type="file" id="fileInput" class="file-input" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip">
+        </div>
+        <p id="fileMessage" class="file-message" aria-live="polite"></p>
+        <h3 class="files-title">Fichiers enregistrés</h3>
+        <div class="table-container">
+            <table class="file-table">
+                <thead><tr><th>Nom du fichier</th><th>Taille</th><th>Date d'envoi</th><th>Actions</th></tr></thead>
+                <tbody id="fileList"><tr><td colspan="4" class="empty-message">Chargement des fichiers...</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- NOUVEAU : SAUVEGARDES -->
+    <section class="section" id="sauvegardes">
+        <div class="section-heading">
+            <div><h2>💾 Sauvegardes</h2><p class="section-subtitle">Créez une copie de sécurité des fichiers enregistrés dans votre espace.</p></div>
+        </div>
+        <div class="backup-panel">
+            <div class="backup-intro">
+                <p>La sauvegarde copie les fichiers de votre entreprise dans l'espace local de démonstration du serveur. Consultez ci-dessous l'historique des sauvegardes effectuées.</p>
+                <div class="backup-actions">
+                    <button class="backup-btn" id="createBackupBtn" type="button">Créer une sauvegarde</button>
+                    <button class="refresh-btn" id="refreshBackupsBtn" type="button">Actualiser</button>
+                </div>
+            </div>
+            <p class="backup-message" id="backupMessage" aria-live="polite"></p>
+        </div>
+        <h3 class="files-title">Historique des sauvegardes</h3>
+        <div class="table-container">
+            <table class="file-table">
+                <thead><tr><th>Nom de la sauvegarde</th><th>Nombre de fichiers</th><th>Taille totale</th><th>Statut</th><th>Date</th></tr></thead>
+                <tbody id="backupList"><tr><td colspan="5" class="empty-message">Chargement de l'historique...</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- NOUVEAU : JOURNAL DES ACTIVITÉS -->
+    <section class="section" id="journal">
+        <div class="section-heading">
+            <div><h2>📋 Journal des activités</h2><p class="section-subtitle">Consultez les dernières opérations réalisées dans votre espace professionnel.</p></div>
+            <button class="refresh-btn" id="refreshActivitiesBtn" type="button">Actualiser le journal</button>
+        </div>
+        <p class="activity-message" id="activityMessage" aria-live="polite">Les activités récentes seront affichées ici.</p>
+        <div class="table-container">
+            <table class="file-table">
+                <thead><tr><th>Action</th><th>Description</th><th>Date et heure</th></tr></thead>
+                <tbody id="activityList"><tr><td colspan="3" class="empty-message">Chargement du journal...</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ======================================
+     GESTION DES EMPLOYÉS
+====================================== -->
+<section id="employes" class="employees-panel">
+
+    <div class="employees-header">
+        <div>
+            <h2>Gestion des employés</h2>
+            <p>Gérez les membres de votre entreprise.</p>
+        </div>
+        <span class="employees-badge">Espace responsable</span>
+    </div>
+
+    <div class="employees-card">
+        <h3>Ajouter un nouvel employé</h3>
+
+        <form id="formEmploye">
+            <div class="employee-form-grid">
+
+                <div>
+                    <label for="nomEmploye">Nom de l'employé</label>
+                    <input
+                        type="text"
+                        id="nomEmploye"
+                        placeholder="Ex : Ahmed Ali"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="emailEmploye">Adresse e-mail</label>
+                    <input
+                        type="email"
+                        id="emailEmploye"
+                        placeholder="employe@entreprise.com"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="passwordEmploye">Mot de passe</label>
+                    <input
+                        type="password"
+                        id="passwordEmploye"
+                        placeholder="Minimum 8 caractères"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="employee-submit">
+                + Ajouter l'employé
+            </button>
+
+            <p id="messageEmploye"></p>
+        </form>
+    </div>
+
+    <div class="employees-card">
+        <h3>Liste des employés</h3>
+
+        <div class="employees-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Identifiant</th>
+                        <th>Nom</th>
+                        <th>E-mail</th>
+                        <th>Date de création</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listeEmployes">
+                    <tr>
+                        <td colspan="4">Chargement des employés...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+
+    <!-- INFORMATIONS DU COMPTE -->
+    <section class="section" id="compte">
+        <h2>👤 Informations du compte</h2>
+        <div class="account-info"><div class="account-avatar">👤</div><div><strong>Compte professionnel</strong><p id="email">Chargement des informations...</p></div></div>
+    </section>
+
+    
+
+    <footer class="footer">© 2026 PlateformeCloud - Solution Cloud pour PME. Tous droits réservés.</footer>
+
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<script>
+
+
+/* ======================================================
+   0. GRAPHIQUES DU TABLEAU DE BORD
+====================================================== */
+
+let graphiqueStockage = null;
+let graphiqueServices = null;
+let graphiqueFichiers = null;
+let graphiqueActivites = null;
+
+const paletteGraphiques = {
+    cyan: "#43e7ed",
+    violet: "#a982ff",
+    rose: "#ff6eb5",
+    or: "#ffc66e",
+    vert: "#5ce6a8",
+    bleu: "#638cff"
+};
+
+function optionsCommunesGraphiques() {
+    return {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: {
+            duration: 900,
+            easing: "easeOutQuart"
+        },
+        plugins: {
+            legend: {
+                position: "bottom",
+                labels: {
+                    color: "#b6c4e0",
+                    usePointStyle: true,
+                    pointStyle: "circle",
+                    padding: 18,
+                    font: {
+                        size: 10,
+                        weight: "600"
+                    }
+                }
+            },
+            tooltip: {
+                backgroundColor: "rgba(9, 13, 30, .96)",
+                titleColor: "#ffffff",
+                bodyColor: "#dce8ff",
+                borderColor: "rgba(145, 167, 255, .3)",
+                borderWidth: 1,
+                padding: 12,
+                cornerRadius: 10
+            }
+        }
+    };
+}
+
+function initialiserGraphiques() {
+    if (typeof Chart === "undefined") {
+        console.error("Chart.js n'est pas disponible. Vérifiez votre connexion Internet ou le chargement du CDN.");
+        ["chartStockageNote", "chartServicesNote", "chartFichiersNote", "chartActivitesNote"].forEach(id => {
+            const element = document.getElementById(id);
+            if (element) element.textContent = "Graphiques indisponibles : impossible de charger Chart.js.";
+        });
+        return;
+    }
+
+    Chart.defaults.color = "#aab7d2";
+    Chart.defaults.font.family = "'DM Sans', sans-serif";
+
+    const commun = optionsCommunesGraphiques();
+
+    // 1. GRAPHIQUE DU STOCKAGE
+    graphiqueStockage = new Chart(
+        document.getElementById("chartStockage"),
+        {
+            type: "doughnut",
+            data: {
+                labels: ["Espace utilisé", "Espace disponible"],
+                datasets: [{
+                    data: [0, 0],
+                    backgroundColor: [
+                        paletteGraphiques.cyan,
+                        "rgba(130, 147, 190, .22)"
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10,
+                    spacing: 4
+                }]
+            },
+            options: {
+                ...commun,
+                cutout: "73%"
+            }
+        }
+    );
+
+    // 2. GRAPHIQUE DES SERVICES
+    graphiqueServices = new Chart(
+        document.getElementById("chartServices"),
+        {
+            type: "doughnut",
+            data: {
+                labels: ["Services activés", "Services non activés"],
+                datasets: [{
+                    data: [0, 0],
+                    backgroundColor: [
+                        paletteGraphiques.vert,
+                        paletteGraphiques.violet
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10,
+                    spacing: 4
+                }]
+            },
+            options: {
+                ...commun,
+                cutout: "73%"
+            }
+        }
+    );
+
+    // 3. GRAPHIQUE DES FORMATS DE FICHIERS
+    graphiqueFichiers = new Chart(
+        document.getElementById("chartFichiers"),
+        {
+            type: "bar",
+            data: {
+                labels: [],
+                datasets: [{
+                    label: "Nombre de fichiers",
+                    data: [],
+                    backgroundColor: [
+                        paletteGraphiques.cyan,
+                        paletteGraphiques.violet,
+                        paletteGraphiques.rose,
+                        paletteGraphiques.or,
+                        paletteGraphiques.vert,
+                        paletteGraphiques.bleu
+                    ],
+                    borderRadius: 8,
+                    maxBarThickness: 36
+                }]
+            },
+            options: {
+                ...commun,
+                indexAxis: "y",
+                plugins: {
+                    ...commun.plugins,
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: "#9eabc7",
+                            precision: 0
+                        },
+                        grid: {
+                            color: "rgba(180, 199, 255, .09)"
+                        }
+                    },
+                    y: {
+                        ticks: { color: "#c4cfea" },
+                        grid: { display: false }
+                    }
+                }
+            }
+        }
+    );
+
+    // 4. GRAPHIQUE DES ACTIVITÉS SUR 7 JOURS
+    graphiqueActivites = new Chart(
+        document.getElementById("chartActivites"),
+        {
+            type: "line",
+            data: {
+                labels: [],
+                datasets: [{
+                    label: "Opérations enregistrées",
+                    data: [],
+                    borderColor: paletteGraphiques.rose,
+                    backgroundColor: "rgba(255, 110, 181, .13)",
+                    fill: true,
+                    tension: .42,
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointHoverRadius: 7,
+                    pointBackgroundColor: paletteGraphiques.rose,
+                    pointBorderColor: "#171d34",
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                ...commun,
+                plugins: {
+                    ...commun.plugins,
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: "#aab7d2" },
+                        grid: { display: false }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: "#aab7d2",
+                            precision: 0
+                        },
+                        grid: {
+                            color: "rgba(180, 199, 255, .09)"
+                        }
+                    }
+                }
+            }
+        }
+    );
+}
+
+// Mettre à jour le graphique du stockage
+function mettreAJourGraphiqueStockage(stockage) {
+    if (!graphiqueStockage) return;
+
+    const utilise = Math.max(0, Number(stockage.utilise) || 0);
+    const restant = Math.max(0, Number(stockage.restant) || 0);
+
+    graphiqueStockage.data.datasets[0].data = [utilise, restant];
+    graphiqueStockage.update();
+
+    const note = document.getElementById("chartStockageNote");
+
+    if (utilise + restant === 0) {
+        note.textContent = "Aucune donnée de stockage disponible.";
+    } else {
+        const pourcentage = (utilise / (utilise + restant)) * 100;
+        note.textContent =
+            pourcentage.toFixed(2) + " % de l'espace disponible est utilisé.";
+    }
+}
+
+// Mettre à jour le graphique des services
+function mettreAJourGraphiqueServices(services) {
+    if (!graphiqueServices) return;
+
+    const actifs = services.filter(
+        service => Number(service.active_par_entreprise) === 1
+    ).length;
+
+    const inactifs = Math.max(0, services.length - actifs);
+
+    graphiqueServices.data.datasets[0].data = [actifs, inactifs];
+    graphiqueServices.update();
+
+    document.getElementById("chartServicesNote").textContent =
+        services.length + " service(s) Cloud disponible(s).";
+}
+
+// Mettre à jour le graphique des fichiers
+function mettreAJourGraphiqueFichiers(fichiers) {
+    if (!graphiqueFichiers) return;
+
+    const compteurs = {};
+
+    fichiers.forEach(fichier => {
+        const nom = String(fichier.nom_fichier || "");
+        const extension = nom.includes(".")
+            ? nom.split(".").pop().toUpperCase()
+            : "SANS FORMAT";
+
+        compteurs[extension] = (compteurs[extension] || 0) + 1;
+    });
+
+    const formats = Object.entries(compteurs)
+        .sort((a, b) => b[1] - a[1]);
+
+    graphiqueFichiers.data.labels = formats.map(item => item[0]);
+    graphiqueFichiers.data.datasets[0].data = formats.map(item => item[1]);
+    graphiqueFichiers.update();
+
+    document.getElementById("chartFichiersNote").textContent =
+        fichiers.length === 0
+            ? "Aucun fichier enregistré pour le moment."
+            : fichiers.length + " fichier(s) réparti(s) dans " +
+              formats.length + " format(s).";
+}
+
+// Convertir une date MySQL en objet Date
+function convertirDateGraphique(valeur) {
+    if (!valeur) return null;
+
+    const texte = typeof valeur === "string" &&
+        valeur.includes(" ") &&
+        !valeur.includes("T")
+            ? valeur.replace(" ", "T")
+            : valeur;
+
+    const date = new Date(texte);
+    return Number.isNaN(date.getTime()) ? null : date;
+}
+
+// Mettre à jour le graphique des activités
+function mettreAJourGraphiqueActivites(activites) {
+    if (!graphiqueActivites) return;
+
+    const aujourdHui = new Date();
+    aujourdHui.setHours(0, 0, 0, 0);
+
+    const jours = [];
+
+    for (let i = 6; i >= 0; i--) {
+        const date = new Date(aujourdHui);
+        date.setDate(date.getDate() - i);
+
+        const cle = [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+        ].join("-");
+
+        jours.push({
+            cle,
+            label: date.toLocaleDateString("fr-FR", {
+                weekday: "short",
+                day: "2-digit"
+            }),
+            nombre: 0
+        });
+    }
+
+    activites.forEach(activite => {
+        const date = convertirDateGraphique(activite.date_activite);
+        if (!date) return;
+
+        const cle = [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+        ].join("-");
+
+        const jour = jours.find(item => item.cle === cle);
+        if (jour) jour.nombre++;
+    });
+
+    graphiqueActivites.data.labels = jours.map(jour => jour.label);
+    graphiqueActivites.data.datasets[0].data =
+        jours.map(jour => jour.nombre);
+
+    graphiqueActivites.update();
+
+    const total = jours.reduce((somme, jour) => somme + jour.nombre, 0);
+
+    document.getElementById("chartActivitesNote").textContent =
+        total + " opération(s) enregistrée(s) sur les 7 derniers jours.";
+}
+
+
+
+// ======================================
+// GESTION DES EMPLOYÉS
+// ======================================
+
+async function chargerEmployes() {
+    const liste = document.getElementById("listeEmployes");
+
+    try {
+        const response = await fetch("/api/employes");
+        const data = await response.json();
+
+        if (!response.ok) {
+            liste.innerHTML = `
+                <tr>
+                    <td colspan="4">
+                        ${data.message || "Accès impossible."}
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        const employes = data.employes || [];
+
+        if (employes.length === 0) {
+            liste.innerHTML = `
+                <tr>
+                    <td colspan="4">Aucun employé enregistré.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        liste.innerHTML = employes.map(employe => `
+            <tr>
+                <td>#${employe.id}</td>
+                <td>${echapperHTML(employe.nom)}</td>
+                <td>${echapperHTML(employe.email)}</td>
+                <td>${new Date(employe.date_creation).toLocaleDateString("fr-FR")}</td>
+            </tr>
+        `).join("");
+
+    } catch (error) {
+        console.error("ERREUR EMPLOYÉS :", error);
+        liste.innerHTML = `
+            <tr>
+                <td colspan="4">Erreur de chargement.</td>
+            </tr>
+        `;
+    }
+}
+
+function echapperHTML(valeur) {
+    return String(valeur).replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[caractere]);
+}
+
+// Ajouter un employé
+document.getElementById("formEmploye").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const message = document.getElementById("messageEmploye");
+
+    const nom = document.getElementById("nomEmploye").value.trim();
+    const email = document.getElementById("emailEmploye").value.trim();
+    const password = document.getElementById("passwordEmploye").value;
+
+    try {
+        const response = await fetch("/api/employes", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                nom,
+                email,
+                password
+            })
+        });
+
+        const data = await response.json();
+
+        message.textContent = data.message;
+
+        if (!response.ok) {
+            message.style.color = "#ef4444";
+            return;
+        }
+
+        message.style.color = "#10b981";
+
+        this.reset();
+
+        await chargerEmployes();
+
+    } catch (error) {
+        console.error("ERREUR :", error);
+        message.textContent = "Impossible de contacter le serveur.";
+        message.style.color = "#ef4444";
+    }
+});
+
+// Charger la liste
+chargerEmployes();
+
+// ======================================
+// 1. OUTILS GÉNÉRAUX
+// ======================================
+async function lireReponse(response) {
+    let data;
+    try {
+        data = await response.json();
+    } catch (error) {
+        throw new Error("Réponse invalide du serveur.");
+    }
+
+    if (!response.ok || data.success === false) {
+        if (response.status === 401) {
+            window.location.href = "/connexion.html";
+            throw new Error("Votre session a expiré.");
+        }
+        throw new Error(data.message || "Une erreur est survenue.");
+    }
+    return data;
+}
+
+function formaterTaille(octets) {
+    octets = Math.max(0, Number(octets) || 0);
+    if (octets < 1024) return octets + " octets";
+    if (octets < 1024 ** 2) return (octets / 1024).toFixed(2) + " Ko";
+    if (octets < 1024 ** 3) return (octets / (1024 ** 2)).toFixed(2) + " Mo";
+    if (octets < 1024 ** 4) return (octets / (1024 ** 3)).toFixed(2) + " Go";
+    return (octets / (1024 ** 4)).toFixed(3) + " To";
+}
+
+function formaterDate(valeur) {
+    if (!valeur) return "Date indisponible";
+    // MySQL renvoie parfois une date sous la forme "AAAA-MM-JJ HH:mm:ss".
+    const valeurISO = typeof valeur === "string" && valeur.includes(" ") && !valeur.includes("T")
+        ? valeur.replace(" ", "T")
+        : valeur;
+    const date = new Date(valeurISO);
+    if (Number.isNaN(date.getTime())) return "Date indisponible";
+    return date.toLocaleString("fr-FR", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+    });
+}
+
+function afficherLigneVide(tbody, nombreColonnes, message) {
+    tbody.replaceChildren();
+    const ligne = document.createElement("tr");
+    const cellule = document.createElement("td");
+    cellule.colSpan = nombreColonnes;
+    cellule.className = "empty-message";
+    cellule.textContent = message;
+    ligne.appendChild(cellule);
+    tbody.appendChild(ligne);
+}
+
+// ======================================
+// 2. CHARGER LE COMPTE
+// ======================================
+async function chargerCompte() {
+    try {
+        const response = await fetch("/api/auth/me");
+        const data = await lireReponse(response);
+        const user = data.user || {};
+
+        document.getElementById("entreprise").textContent = user.entreprise || "Mon entreprise";
+        document.getElementById("entrepriseCard").textContent = user.entreprise || "Non renseignée";
+        document.getElementById("responsable").textContent = user.responsable || "Non renseigné";
+        document.getElementById("email").textContent = "Adresse e-mail : " + (user.email || "Non renseignée");
+
+        await Promise.all([
+            chargerFichiers(),
+            chargerStockage(),
+            chargerServices(),
+            chargerSauvegardes(),
+            chargerActivites()
+        ]);
+    } catch (error) {
+        console.error("Erreur compte :", error);
+        if (error.message !== "Votre session a expiré.") {
+            document.getElementById("entreprise").textContent = "Erreur de chargement";
+        }
+    }
+}
+
+// ======================================
+// 3. CHARGER LES SERVICES CLOUD
+// ======================================
+const iconesServices = { folder: "📁", database: "🗄️", share: "🔗", shield: "🛡️" };
+
+async function chargerServices(conserverMessage = false) {
+    const liste = document.getElementById("servicesList");
+    const message = document.getElementById("servicesMessage");
+    if (!conserverMessage) message.textContent = "Chargement des services Cloud...";
+
+    try {
+        const response = await fetch("/api/services");
+        const data = await lireReponse(response);
+        liste.replaceChildren();
+        const services = data.services || [];
+        mettreAJourGraphiqueServices(services);
+        const nombreActifs = services.filter(service => Number(service.active_par_entreprise) === 1).length;
+        document.getElementById("nombreServicesActifs").textContent = nombreActifs + " service(s)";
+
+        if (services.length === 0) {
+            message.textContent = "Aucun service Cloud disponible.";
+            return;
+        }
+        if (!conserverMessage) message.textContent = "Découvrez les services disponibles pour votre entreprise.";
+
+        services.forEach(service => {
+            const actif = Number(service.active_par_entreprise) === 1;
+            const carte = document.createElement("article");
+            carte.className = "service-card";
+
+            const icone = document.createElement("div");
+            icone.className = "service-icon";
+            icone.textContent = iconesServices[service.icone] || "☁️";
+
+            const titre = document.createElement("h3");
+            titre.textContent = service.nom || "Service Cloud";
+
+            const description = document.createElement("p");
+            description.textContent = service.description || "Service Cloud proposé par PlateformeCloud.";
+
+            const statut = document.createElement("span");
+            statut.className = actif ? "service-status status-active" : "service-status status-inactive";
+            statut.textContent = actif ? "Service activé" : "Service non activé";
+
+            const bouton = document.createElement("button");
+            bouton.type = "button";
+            bouton.className = actif ? "service-btn desactiver" : "service-btn";
+            bouton.textContent = actif ? "Désactiver" : "Activer";
+            bouton.addEventListener("click", () => changerEtatService(service.id, actif, bouton));
+
+            carte.append(icone, titre, description, statut, bouton);
+            liste.appendChild(carte);
+        });
+    } catch (error) {
+        console.error("Erreur services :", error);
+        message.textContent = error.message;
+    }
+}
+
+
+// ======================================
+// 4. ACTIVER OU DÉSACTIVER UN SERVICE
+// ======================================
+async function changerEtatService(id, actif, bouton) {
+    const action = actif ? "désactiver" : "activer";
+    if (!confirm("Voulez-vous vraiment " + action + " ce service Cloud ?")) return;
+
+    bouton.disabled = true;
+    bouton.textContent = "Traitement...";
+
+    try {
+        const url = actif
+            ? "/api/services/" + encodeURIComponent(id) + "/desactiver"
+            : "/api/services/" + encodeURIComponent(id) + "/activer";
+        const response = await fetch(url, { method: actif ? "DELETE" : "POST" });
+        const data = await lireReponse(response);
+        await Promise.all([chargerServices(true), chargerActivites()]);
+        document.getElementById("servicesMessage").textContent = "✓ " + (data.message || "Opération effectuée.");
+    } catch (error) {
+        console.error("Erreur activation :", error);
+        alert(error.message);
+        bouton.disabled = false;
+        bouton.textContent = actif ? "Désactiver" : "Activer";
+    }
+}
+
+// ======================================
+// 5. SÉLECTIONNER UN FICHIER
+// ======================================
+const fileInput = document.getElementById("fileInput");
+const selectFileBtn = document.getElementById("selectFileBtn");
+const dropZone = document.getElementById("dropZone");
+selectFileBtn.addEventListener("click", () => fileInput.click());
+dropZone.addEventListener("click", event => {
+    if (event.target !== fileInput) fileInput.click();
+});
+
+// ======================================
+// 6. ENVOYER UN FICHIER
+// ======================================
+async function envoyerFichier(fichier) {
+    const message = document.getElementById("fileMessage");
+    if (!fichier) return;
+    if (fichier.size > 10 * 1024 * 1024) {
+        message.textContent = "Erreur : le fichier dépasse la limite de 10 Mo.";
+        return;
+    }
+
+    const formulaire = new FormData();
+    formulaire.append("fichier", fichier);
+    message.textContent = "Envoi du fichier en cours...";
+
+    try {
+        const response = await fetch("/api/fichiers/upload", { method: "POST", body: formulaire });
+        const data = await lireReponse(response);
+        message.textContent = "✓ " + (data.message || "Fichier envoyé.");
+        await Promise.all([chargerFichiers(), chargerStockage(), chargerActivites()]);
+    } catch (error) {
+        console.error("Erreur envoi fichier :", error);
+        message.textContent = "Erreur : " + error.message;
+        await chargerStockage();
+    }
+}
+
+fileInput.addEventListener("change", async () => {
+    const fichier = fileInput.files[0];
+    if (!fichier) return;
+    await envoyerFichier(fichier);
+    fileInput.value = "";
+});
+
+// ======================================
+// 7. GLISSER-DÉPOSER UN FICHIER
+// ======================================
+dropZone.addEventListener("dragover", event => {
+    event.preventDefault();
+    dropZone.classList.add("dragover");
+});
+dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+dropZone.addEventListener("drop", async event => {
+    event.preventDefault();
+    dropZone.classList.remove("dragover");
+    const fichier = event.dataTransfer.files[0];
+    if (fichier) await envoyerFichier(fichier);
+});
+
+// ======================================
+// 8. AFFICHER LES FICHIERS
+// ======================================
+async function chargerFichiers() {
+    const liste = document.getElementById("fileList");
+    const compteur = document.getElementById("nombreFichiers");
+    try {
+        const response = await fetch("/api/fichiers");
+        const data = await lireReponse(response);
+        const fichiers = data.fichiers || [];
+        mettreAJourGraphiqueFichiers(fichiers);
+        liste.replaceChildren();
+        compteur.textContent = fichiers.length;
+
+        if (fichiers.length === 0) {
+            afficherLigneVide(liste, 4, "Aucun fichier enregistré pour le moment.");
+            return;
+        }
+
+        fichiers.forEach(fichier => {
+            const ligne = document.createElement("tr");
+            const nom = document.createElement("td");
+            nom.className = "file-name";
+            nom.textContent = fichier.nom_fichier || "Fichier sans nom";
+
+            const taille = document.createElement("td");
+            taille.textContent = formaterTaille(fichier.taille);
+
+            const date = document.createElement("td");
+            date.textContent = formaterDate(fichier.date_envoi);
+
+            const actions = document.createElement("td");
+            const conteneur = document.createElement("div");
+            conteneur.className = "file-actions";
+
+            const telecharger = document.createElement("button");
+            telecharger.type = "button";
+            telecharger.className = "download-btn";
+            telecharger.textContent = "Télécharger";
+            telecharger.addEventListener("click", () => telechargerFichier(fichier.id));
+
+            const supprimer = document.createElement("button");
+            supprimer.type = "button";
+            supprimer.className = "delete-btn";
+            supprimer.textContent = "Supprimer";
+            supprimer.addEventListener("click", () => supprimerFichier(fichier.id));
+
+            conteneur.append(telecharger, supprimer);
+            actions.appendChild(conteneur);
+            ligne.append(nom, taille, date, actions);
+            liste.appendChild(ligne);
+        });
+    } catch (error) {
+        console.error("Erreur fichiers :", error);
+        afficherLigneVide(liste, 4, error.message);
+    }
+}
+
+// ======================================
+// 9. CHARGER LE STOCKAGE
+// ======================================
+async function chargerStockage() {
+    const message = document.getElementById("storageMessage");
+    try {
+        const response = await fetch("/api/stockage");
+        const data = await lireReponse(response);
+        const stockage = data.stockage || {};
+        mettreAJourGraphiqueStockage(stockage);
+        const pourcentage = Math.min(100, Math.max(0, Number(stockage.pourcentage) || 0));
+
+        document.getElementById("storageUsed").textContent = formaterTaille(stockage.utilise);
+        document.getElementById("storageRemaining").textContent = formaterTaille(stockage.restant);
+        document.getElementById("storageTotal").textContent = (stockage.limiteTo || 1) + " To";
+        document.getElementById("storagePercent").textContent = pourcentage.toFixed(2) + " %";
+
+        const barre = document.getElementById("storageBar");
+        barre.style.width = pourcentage + "%";
+        barre.classList.remove("warning", "danger");
+        if (pourcentage >= 90) barre.classList.add("danger");
+        else if (pourcentage >= 70) barre.classList.add("warning");
+
+        document.getElementById("storageProgress").setAttribute("aria-valuenow", pourcentage);
+        if (pourcentage >= 90) message.textContent = "Attention : votre espace de stockage est presque plein.";
+        else if (pourcentage >= 70) message.textContent = "Votre espace de stockage commence à se remplir.";
+        else message.textContent = "Votre espace de stockage est disponible.";
+    } catch (error) {
+        console.error("Erreur stockage :", error);
+        message.textContent = error.message;
+    }
+}
+
+// ======================================
+// 10. CRÉER ET AFFICHER LES SAUVEGARDES
+// ======================================
+async function creerSauvegarde() {
+    const bouton = document.getElementById("createBackupBtn");
+    const message = document.getElementById("backupMessage");
+
+    if (!confirm("Voulez-vous créer une sauvegarde des fichiers de votre entreprise ?")) return;
+
+    bouton.disabled = true;
+    bouton.textContent = "Sauvegarde en cours...";
+    message.textContent = "Copie des fichiers en cours. Ne fermez pas cette page...";
+
+    try {
+        const response = await fetch("/api/sauvegardes", { method: "POST" });
+        const data = await lireReponse(response);
+        message.textContent = "✓ " + (data.message || "La sauvegarde a été créée avec succès.");
+        await Promise.all([chargerSauvegardes(), chargerActivites()]);
+    } catch (error) {
+        console.error("Erreur sauvegarde :", error);
+        message.textContent = "Erreur : " + error.message;
+    } finally {
+        bouton.disabled = false;
+        bouton.textContent = "Créer une sauvegarde";
+    }
+}
+
+async function chargerSauvegardes() {
+    const liste = document.getElementById("backupList");
+    const message = document.getElementById("backupMessage");
+    try {
+        const response = await fetch("/api/sauvegardes");
+        const data = await lireReponse(response);
+        // Le backend renvoie normalement "sauvegardes". "backups" est accepté en secours.
+        const sauvegardes = data.sauvegardes || data.backups || [];
+        liste.replaceChildren();
+
+        if (!Array.isArray(sauvegardes) || sauvegardes.length === 0) {
+            afficherLigneVide(liste, 5, "Aucune sauvegarde enregistrée pour le moment.");
+            return;
+        }
+
+        sauvegardes.forEach(sauvegarde => {
+            const ligne = document.createElement("tr");
+
+            const nom = document.createElement("td");
+            nom.className = "file-name";
+            nom.textContent = sauvegarde.nom_sauvegarde || ("Sauvegarde #" + sauvegarde.id);
+
+            const nombre = document.createElement("td");
+            nombre.textContent = Number(sauvegarde.nombre_fichiers) || 0;
+
+            const taille = document.createElement("td");
+            taille.textContent = formaterTaille(sauvegarde.taille_totale);
+
+            const statutCellule = document.createElement("td");
+            const statut = document.createElement("span");
+            const statutTexte = String(sauvegarde.statut || "inconnu");
+            const statutNormalise = statutTexte.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            statut.className = "backup-status " + (
+                statutNormalise.includes("reuss") || statutNormalise.includes("success")
+                    ? "status-success"
+                    : statutNormalise.includes("echec") || statutNormalise.includes("fail")
+                        ? "status-failed"
+                        : "status-pending"
+            );
+            statut.textContent = statutTexte;
+            statutCellule.appendChild(statut);
+
+            const date = document.createElement("td");
+            date.textContent = formaterDate(sauvegarde.date_sauvegarde);
+
+            ligne.append(nom, nombre, taille, statutCellule, date);
+            liste.appendChild(ligne);
+        });
+    } catch (error) {
+        console.error("Erreur historique sauvegardes :", error);
+        afficherLigneVide(liste, 5, error.message);
+        if (message) message.textContent = "Impossible de charger les sauvegardes : " + error.message;
+    }
+}
+
+document.getElementById("createBackupBtn").addEventListener("click", creerSauvegarde);
+document.getElementById("refreshBackupsBtn").addEventListener("click", chargerSauvegardes);
+
+// ======================================
+// 11. JOURNAL DES ACTIVITÉS
+// ======================================
+async function chargerActivites() {
+    const liste = document.getElementById("activityList");
+    const message = document.getElementById("activityMessage");
+    try {
+        const response = await fetch("/api/activites");
+        const data = await lireReponse(response);
+        // Le backend renvoie normalement "activites". "activities" est accepté en secours.
+        const activites = data.activites || data.activities || [];
+        mettreAJourGraphiqueActivites(activites);
+        liste.replaceChildren();
+
+        if (!Array.isArray(activites) || activites.length === 0) {
+            afficherLigneVide(liste, 3, "Aucune activité enregistrée pour le moment.");
+            message.textContent = "Le journal est à jour.";
+            return;
+        }
+
+        activites.forEach(activite => {
+            const ligne = document.createElement("tr");
+            const action = document.createElement("td");
+            action.className = "file-name";
+            action.textContent = activite.action || "Activité";
+
+            const description = document.createElement("td");
+            description.textContent = activite.description || "Aucune description";
+
+            const date = document.createElement("td");
+            date.textContent = formaterDate(activite.date_activite);
+
+            ligne.append(action, description, date);
+            liste.appendChild(ligne);
+        });
+        message.textContent = activites.length + " activité(s) récente(s) affichée(s).";
+    } catch (error) {
+        console.error("Erreur journal activités :", error);
+        afficherLigneVide(liste, 3, error.message);
+        message.textContent = "Impossible de charger le journal des activités.";
+    }
+}
+
+document.getElementById("refreshActivitiesBtn").addEventListener("click", chargerActivites);
+
+// ======================================
+// 12. TÉLÉCHARGER UN FICHIER
+// ======================================
+function telechargerFichier(id) {
+    const lien = document.createElement("a");
+    lien.href = "/api/fichiers/" + encodeURIComponent(id) + "/download";
+    document.body.appendChild(lien);
+    lien.click();
+    lien.remove();
+    // Le serveur enregistre l'activité après le téléchargement.
+    setTimeout(chargerActivites, 800);
+}
+
+// ======================================
+// 13. SUPPRIMER UN FICHIER
+// ======================================
+async function supprimerFichier(id) {
+    if (!confirm("Voulez-vous vraiment supprimer ce fichier ?")) return;
+    try {
+        const response = await fetch("/api/fichiers/" + encodeURIComponent(id), { method: "DELETE" });
+        const data = await lireReponse(response);
+        document.getElementById("fileMessage").textContent = "✓ " + (data.message || "Fichier supprimé.");
+        await Promise.all([chargerFichiers(), chargerStockage(), chargerActivites()]);
+    } catch (error) {
+        console.error("Erreur suppression :", error);
+        alert(error.message);
+    }
+}
+
+// ======================================
+// 14. DÉCONNEXION
+// ======================================
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+    try {
+        const response = await fetch("/api/auth/logout", { method: "POST" });
+        const data = await lireReponse(response);
+        if (data.success) window.location.href = "/connexion.html";
+    } catch (error) {
+        console.error("Erreur déconnexion :", error);
+        alert(error.message);
+    }
+});
+
+// ======================================
+// 15. NAVIGATION ACTIVE
+// ======================================
+const liensNavigation = document.querySelectorAll(".sidebar nav a");
+liensNavigation.forEach(lien => {
+    lien.addEventListener("click", () => {
+        liensNavigation.forEach(element => element.classList.remove("active"));
+        lien.classList.add("active");
+    });
+});
+
+// ======================================
+// 16. DÉMARRAGE DU TABLEAU DE BORD
+// ======================================
+initialiserGraphiques();
+chargerCompte();
+console.log("Graphiques PlateformeCloud initialisés.");
+</script>
+
+
+<script>
+const btnNotifications = document.getElementById("btnNotifications");
+const notificationPanel = document.getElementById("notificationPanel");
+
+btnNotifications.addEventListener("click", () => {
+    notificationPanel.classList.toggle("active");
+});
+
+async function chargerNotifications() {
+    const liste = document.getElementById("listeNotifications");
+    const badge = document.getElementById("notificationBadge");
+
+    try {
+        const reponse = await fetch("/api/notifications", {
+            credentials: "same-origin",
+            headers: { "Accept": "application/json" }
+        });
+        const donnees = await lireReponse(reponse);
+        const notifications = Array.isArray(donnees.notifications)
+            ? donnees.notifications
+            : [];
+
+        liste.replaceChildren();
+        if (notifications.length === 0) {
+            const vide = document.createElement("p");
+            vide.textContent = "Aucune notification pour le moment.";
+            liste.appendChild(vide);
+        } else {
+            notifications.forEach(n => {
+                const div = document.createElement("div");
+                div.className = "notification-item " + (Number(n.lu) === 0 ? "non-lue" : "");
+
+                const titre = document.createElement("strong");
+                titre.textContent = n.titre || "Notification";
+                const message = document.createElement("p");
+                message.textContent = n.message || "";
+                const date = document.createElement("small");
+                date.textContent = formaterDate(n.date_creation);
+                div.append(titre, message, date);
+
+                if (Number(n.lu) === 0) {
+                    const bouton = document.createElement("button");
+                    bouton.type = "button";
+                    bouton.textContent = "Marquer comme lue";
+                    bouton.addEventListener("click", async () => {
+                        try {
+                            const resultat = await fetch(
+                                "/api/notifications/" + encodeURIComponent(n.id) + "/lire",
+                                { method: "PUT", credentials: "same-origin" }
+                            );
+                            await lireReponse(resultat);
+                            await chargerNotifications();
+                        } catch (error) {
+                            console.error("Erreur lecture notification :", error);
+                        }
+                    });
+                    div.appendChild(bouton);
+                }
+                liste.appendChild(div);
+            });
+        }
+
+        const compteur = await fetch("/api/notifications/non-lues", {
+            credentials: "same-origin",
+            headers: { "Accept": "application/json" }
+        });
+        const resultatCompteur = await lireReponse(compteur);
+        badge.textContent = String(Number(resultatCompteur.total) || 0);
+        badge.hidden = Number(resultatCompteur.total) === 0;
+
+    } catch (error) {
+        console.error("Erreur notifications :", error);
+        liste.textContent = "Impossible de charger les notifications.";
+        badge.textContent = "0";
+        badge.hidden = true;
+    }
+}
+
+chargerNotifications();
+setInterval(chargerNotifications, 30000);
+
+</script>
+</body>
+</html>
+ 

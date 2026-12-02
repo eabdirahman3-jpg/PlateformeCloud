@@ -1,0 +1,72 @@
+{
+  "utilisateur_id": 9,
+  "entreprise": "SOMA TECH",
+  "date_sauvegarde": "2026-11-30T15:00:31.678Z",
+  "nombre_fichiers": 9,
+  "taille_totale": 581015,
+  "fichiers": [
+    {
+      "id": 17,
+      "nom_fichier": "Projet19_Cloud_PME_styles-1.pdf",
+      "nom_stockage": "ca9f1ad0-f6f7-4fe0-892f-5f98aa8553ae.pdf",
+      "taille": 33698,
+      "date_envoi": "2026-11-21T08:44:14.000Z"
+    },
+    {
+      "id": 18,
+      "nom_fichier": "Projet_19_Plateforme_Cloud_PME_Complet_1_a_30_Fil_directeur_Cout_Complet.docx",
+      "nom_stockage": "7c09ff8c-9d1f-42df-8345-17d03d935c16.docx",
+      "taille": 164892,
+      "date_envoi": "2026-11-21T08:44:22.000Z"
+    },
+    {
+      "id": 19,
+      "nom_fichier": "Projet19_Cloud_PME_app.pdf",
+      "nom_stockage": "2a06532f-093c-431c-91a1-42a65f4eeebb.pdf",
+      "taille": 32277,
+      "date_envoi": "2026-11-22T05:17:14.000Z"
+    },
+    {
+      "id": 20,
+      "nom_fichier": "TD 2 â Chapitre 2 - Cycle de vie, organisation et gouvernance.pdf",
+      "nom_stockage": "5062b87e-9eb3-4708-840e-f9b785854c60.pdf",
+      "taille": 65,
+      "date_envoi": "2026-11-23T04:29:40.000Z"
+    },
+    {
+      "id": 21,
+      "nom_fichier": "Projet_19_Plateforme_Cloud_PME_Complet_1_a_30_Fil_directeur-1.docx",
+      "nom_stockage": "75e2450e-4aef-49a3-811d-73599311ae91.docx",
+      "taille": 152988,
+      "date_envoi": "2026-11-23T05:44:20.000Z"
+    },
+    {
+      "id": 24,
+      "nom_fichier": "Demande_financement_DJIB_DIGITAL_Abokor_Omar_Elmi.docx",
+      "nom_stockage": "9b083358-3a3e-41b7-bf7c-636152fa4fcb.docx",
+      "taille": 27919,
+      "date_envoi": "2026-11-29T14:45:15.000Z"
+    },
+    {
+      "id": 25,
+      "nom_fichier": "ABOUBAKER.docx",
+      "nom_stockage": "33b4603e-c2a7-4bbf-a4bc-4e485c5d2ed5.docx",
+      "taille": 17075,
+      "date_envoi": "2026-11-29T14:55:45.000Z"
+    },
+    {
+      "id": 26,
+      "nom_fichier": "1793610212149.jpg",
+      "nom_stockage": "4aeded96-3566-499f-a2f8-705971a37ab4.jpg",
+      "taille": 35920,
+      "date_envoi": "2026-11-30T14:19:15.000Z"
+    },
+    {
+      "id": 27,
+      "nom_fichier": "Projet_GP_Plateforme_Cloud_PME_final_v7.docx",
+      "nom_stockage": "966142cc-5fa0-43ea-938d-dcf20e582655.docx",
+      "taille": 116181,
+      "date_envoi": "2026-11-30T14:35:04.000Z"
+    }
+  ]
+}
